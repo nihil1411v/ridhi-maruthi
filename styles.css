@@ -77,3 +77,37 @@
 @media(max-width:850px){.hero{height:clamp(590px,calc(100svh - 98px),720px);min-height:590px;padding-top:40px}.hero-copy{width:90%;margin-top:32px}.hero-title{font-size:clamp(68px,8.9vw,91px)}.hero-drive{width:38vw}}
 @media(max-width:620px){.hero{height:min(740px,calc(100svh - 91px));min-height:600px;align-items:flex-end;padding:0 22px 94px}.hero-copy{width:100%;margin:0}.hero-title{font-size:clamp(59px,11.6vw,76px);line-height:.91;margin:20px 0 15px}.hero-description{font-size:9px;margin:15px 0 16px}.hero-side-note{display:none}.hero-drive{right:20px;bottom:63px;width:min(63vw,290px);opacity:.67}.hero-coordinate{bottom:15px}.hero-index{top:17px}.hero:after{inset:10px}.hero-image{animation:hero-image-enter .9s ease both,hero-image-breathe 25s 1s ease-in-out infinite alternate}}
 @media(prefers-reduced-motion:reduce){.hero-image{animation:none!important;transform:scale(1.04)}.hero:after{animation:none!important}.hero-title i{animation:none!important;opacity:1}.hero-title i:after{animation:none!important;transform:scaleX(1)}}
+.title-mobile-end{display:none}
+/* Small-screen hero art direction: separate the route animation from the message. */
+@media(max-width:620px){
+  .hero{height:min(760px,calc(100svh - 91px));min-height:600px;align-items:flex-end;padding:0 23px 96px}
+  .hero-image{object-position:56% center;transform:scale(1.04);animation:mobile-photo-reveal 1.1s cubic-bezier(.2,.8,.25,1) both,mobile-photo-drift 13s 1.1s ease-in-out infinite alternate}
+  .hero-overlay{background:linear-gradient(180deg,#11363256 0%,#11363240 22%,#103431b0 55%,#102e2eea 100%),linear-gradient(90deg,#10343161,transparent 78%)}
+  .hero-copy{width:100%;margin:0;padding-bottom:8px}
+  .hero .eyebrow{font-size:6px;letter-spacing:.12em}
+  .hero-title{font-size:clamp(58px,15vw,77px);line-height:.79;letter-spacing:-.07em;margin:21px 0 14px}
+  .title-line{overflow:hidden;white-space:nowrap;width:max-content;max-width:100%;animation:phone-title-in .72s cubic-bezier(.17,.8,.25,1) both}
+  .title-line:nth-child(2){animation-delay:.12s}.title-mobile-end{display:block;padding-left:13vw;animation-delay:.24s!important}
+  .title-shift{padding-left:5vw}
+  .title-line i:after{bottom:-3px;height:2px}
+  .hero-description{font-size:9px;line-height:1.8;max-width:300px;margin:14px 0 15px;animation:fade-up .6s .4s both}
+  .hero-button{font-size:7px;padding:12px 13px;gap:30px;animation:fade-up .6s .52s both;box-shadow:0 5px 20px #091d1b3c}
+  .hero-button:active{transform:scale(.97)}
+  .mobile-badge{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;right:22px;top:23%;padding:9px 11px;background:#153e3ce8;border:1px solid #ffffff70;color:white;font:6px var(--mono);letter-spacing:.07em;animation:badge-arrive .65s .65s both}
+  .mobile-badge span{color:var(--sun);font-size:12px;animation:badge-star 4s 1.2s linear infinite}
+  .hero-drive{top:32%;bottom:auto;right:19px;width:min(56vw,235px);height:auto;opacity:.9;animation:route-arrive .8s .75s both}
+  .hero-drive>path:first-child{stroke:#fff;stroke-width:1.7;stroke-dasharray:4 7}
+  .hero-drive-glow{stroke:var(--sun);stroke-width:2;stroke-dasharray:2 12;filter:drop-shadow(0 0 4px #f4ce68);animation:drive-glow 1.8s linear infinite}
+  .moving-car{filter:drop-shadow(0 0 5px #f4ce68)}
+  .hero-coordinate{left:23px;bottom:16px;font-size:5px;gap:6px}
+  .scroll-cue{right:20px;bottom:12px;font-size:5px}
+  .hero-index{top:15px;right:19px;font-size:5px}
+  .hero-side-note{display:none}
+  .hero:after{inset:9px}
+}
+@keyframes mobile-photo-reveal{from{opacity:.45;clip-path:inset(0 0 20% 0);filter:brightness(.7)}to{opacity:1;clip-path:inset(0);filter:brightness(1)}}
+@keyframes mobile-photo-drift{from{transform:scale(1.04) translateX(-.3%)}to{transform:scale(1.12) translateX(.4%)}}
+@keyframes phone-title-in{from{opacity:0;clip-path:inset(100% 0 0);transform:translateY(15px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@keyframes badge-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes badge-star{to{transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.mobile-badge,.mobile-badge span{animation:none!important}.title-line{animation:none!important;opacity:1;clip-path:none}.hero-button{animation:none!important;opacity:1}}
