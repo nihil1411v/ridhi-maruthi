@@ -111,3 +111,15 @@
 @keyframes badge-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes badge-star{to{transform:rotate(180deg)}}
 @media(prefers-reduced-motion:reduce){.mobile-badge,.mobile-badge span{animation:none!important}.title-line{animation:none!important;opacity:1;clip-path:none}.hero-button{animation:none!important;opacity:1}}
+/* Final phone polish: one clean light pass ties the photo and route together. */
+@media(max-width:620px){
+  .hero-overlay{overflow:hidden}
+  .hero-overlay:before{content:"";position:absolute;inset:-15% auto -15% -65%;width:28%;background:linear-gradient(90deg,transparent,#e8f6ed18,transparent);transform:skewX(-15deg);animation:light-pass 1.35s 1.15s cubic-bezier(.2,.65,.25,1) both;pointer-events:none}
+  .mobile-badge{box-shadow:0 8px 25px #09252238;backdrop-filter:blur(7px)}
+  .hero-drive{filter:drop-shadow(0 4px 13px #102e2e8a)}
+  .hero-drive>path:first-child{opacity:.86}
+  .hero-coordinate{background:#102f2db8;padding:6px 8px;backdrop-filter:blur(5px)}
+  .hero-button{min-height:43px}
+}
+@keyframes light-pass{0%{left:-65%;opacity:0}12%{opacity:1}100%{left:145%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero-overlay:before{display:none!important}}
